@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LVF | Strategic Property Solutions in Japan</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            color: #1a1a1a;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1.2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+            transition: padding 0.3s, box-shadow 0.3s;
+        }
+
+        .nav.scrolled {
+            padding: 0.8rem 5%;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .logo-placeholder {
+            height: 40px;
+            display: flex;
+            align-items: center;
+            transition: height 0.3s;
+        }
+
+        .nav.scrolled .logo-placeholder {
+            height: 35px;
+        }
+
+        .logo-placeholder img {
+            height: 100%;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #1a1a1a;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #3498db;
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover:after {
+            width: 100%;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+            padding: 8rem 5% 4rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><rect width="1" height="1" fill="white" opacity="0.03"/></svg>') repeat;
+            animation: shimmer 20s linear infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(100px); }
+        }
+
+        .hero-content {
+            max-width: 900px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-eyebrow {
+            font-size: 0.9rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 300;
+            letter-spacing: -2px;
+            margin-bottom: 1.5rem;
+            color: white;
+            line-height: 1.1;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.1rem, 2vw, 1.35rem);
+            color: rgba(255, 255, 255, 0.85);
+            line-height: 1.7;
+            font-weight: 400;
+            max-width: 700px;
+            margin: 0 auto 3rem;
+        }
+
+        .cta-primary {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: white;
+            color: #1a1a1a;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .cta-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .cta-secondary {
+            display: inline-block;
+            padding: 0.9rem 2.2rem;
+            background: transparent;
+            color: #2c5364;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            border: 2px solid #2c5364;
+        }
+
+        .cta-secondary:hover {
+            background: #2c5364;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(44, 83, 100, 0.3);
+        }
+
+        section {
+            padding: 6rem 0;
+        }
+
+        .section-centered {
+            max-width: 1200px; /* changed from 1000px*/
+            margin: 0 auto;
+            padding-left: 5%;
+            padding-right: 5%;
+            text-align: center;
+        }
+
+        .section-wide {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding-left: 5%;
+            padding-right: 5%;
+        }
+
+        .section-eyebrow {
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #3498db;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 400;
+            margin-bottom: 1.5rem;
+            color: #1a1a1a;
+            letter-spacing: -1px;
+            line-height: 1.2;
+        }
+
+        .section-intro {
+            font-size: 1.15rem;
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 3rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .about-section {
+            background: white;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+            text-align: left;
+        }
+
+        .about-card {
+            padding: 2rem 0;
+        }
+
+        .about-card h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+
+        .about-card p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .services-section {
+            background: #f8f9fb;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+            margin-top: 4rem;
+        }
+
+        .service-card {
+            background: white;
+            padding: 3rem 2.5rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #3498db, #2c5364);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover:before {
+            transform: scaleX(1);
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        .service-number {
+            font-size: 3rem;
+            font-weight: 200;
+            color: #e8eef5;
+            line-height: 1;
+            margin-bottom: 1rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+
+        .service-card p {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .service-card li {
+            padding: 0.6rem 0;
+            color: #555;
+            padding-left: 1.5rem;
+            position: relative;
+            font-size: 0.95rem;
+        }
+
+        .service-card li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #3498db;
+            font-weight: 600;
+        }
+
+        .strengths-section {
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            color: white;
+        }
+
+        .strengths-section .section-eyebrow {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .strengths-section .section-title,
+        .strengths-section .section-intro {
+            color: white;
+        }
+
+        .strengths-section .section-intro {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .strengths-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            /* grid-template-columns: repeat(3, 1fr); */
+            gap: 2.5rem;
+            margin-top: 4rem;
+        }
+
+        .strength-card {
+            text-align: left;
+            padding: 2.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s, background 0.3s;
+        }
+
+        .strength-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .strength-card h3 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .strength-card p {
+            color: rgba(255, 255, 255, 0.85);
+            line-height: 1.8;
+        }
+
+        .partner-section {
+            background: white;
+        }
+
+        .partner-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+            margin: 4rem 0;
+        }
+
+        .partner-card {
+            background: linear-gradient(135deg, #f8f9fb 0%, #e8eef5 100%);
+            padding: 2.5rem;
+            border-radius: 16px;
+            border-left: 4px solid #3498db;
+            transition: transform 0.3s;
+            text-align: left;
+        }
+
+        .partner-card:hover {
+            transform: translateX(8px);
+        }
+
+        .partner-card h4 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+
+        .partner-card p {
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-container {
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        .contact-section {
+            background: #1a1a1a;
+            color: white;
+        }
+
+        .contact-section .section-eyebrow {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .contact-section .section-title {
+            color: white;
+        }
+
+        .contact-section .section-intro {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .form-container {
+            max-width: 700px;
+            margin: 3rem auto 0;
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .form-group {
+            margin-bottom: 1.8rem;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.6rem;
+            font-weight: 600;
+            color: #2c3e50;
+            font-size: 0.9rem;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e8eef5;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            background: #f8f9fb;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #3498db;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(52, 152, 219, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .conditional-fields {
+            display: none;
+        }
+
+        .conditional-fields.active {
+            display: block;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            color: white;
+            padding: 1.1rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            width: 100%;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(52, 152, 219, 0.4);
+        }
+
+        footer {
+            background: #0a0a0a;
+            color: white;
+            padding: 3rem 5%;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            margin-bottom: 2rem;
+        }
+
+        .footer-logo .logo-placeholder {
+            margin: 0 auto;
+            height: 50px;
+        }
+
+        .footer-info {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-info a {
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-info a:hover {
+            color: white;
+        }
+
+        .copyright {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.4);
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                padding: 6rem 5% 4rem;
+            }
+
+            section {
+                padding: 4rem 0;
+            }
+
+            .services-grid, .strengths-grid, .partner-grid, .about-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .form-container {
+                padding: 2rem 1.5rem;
+            }
+
+            .service-card {
+                padding: 2rem 1.5rem;
+            }
+        }
+
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .services-grid, .strengths-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav" id="navbar">
+        <div class="logo-placeholder">
+            <img src="quicklogo.png" alt="LVF Logo">
+        </div>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#strengths">Expertise</a></li>
+            <li><a href="#partner">Partner</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-eyebrow">Tokyo Real Estate Advisory</div>
+            <h1>Strategic Property Solutions</h1>
+            <p class="hero-subtitle">
+                Institutional discipline meets market intelligence. Licensed brokerage delivering compliant, capital-efficient real estate across Japan.
+            </p>
+            <a href="#contact" class="cta-primary">Start a Conversation</a>
+        </div>
+    </section>
+
+    <section id="about" class="about-section">
+        <div class="section-centered">
+            <div class="section-eyebrow">About LVF</div>
+            <h2 class="section-title">Where Finance Meets Real Estate</h2>
+            <p class="section-intro">
+                Founded by a former investment banker, LVF integrates cross-border structuring expertise with licensed brokerage services — guiding acquisitions, sales, and development with precision and discretion.
+            </p>
+            
+            <div class="about-grid">
+                <div class="about-card">
+                    <h3>Strategic Advisory</h3>
+                    <p>Legal, tax, financial, and regulatory expertise integrated into every transaction — from ownership structures and visa planning to inheritance optimization and capital gains strategy.</p>
+                </div>
+                <div class="about-card">
+                    <h3>Active Investment</h3>
+                    <p>Beyond client mandates, we invest directly in development and revitalization projects, aligning our perspective with long-term value creation.</p>
+                </div>
+                <div class="about-card">
+                    <h3>Licensed Excellence</h3>
+                    <p>Full-service brokerage across Japan with transparent statutory rates and institutional-grade execution standards.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="services-section">
+        <div class="section-wide">
+            <div class="section-centered">
+                <div class="section-eyebrow">What We Do</div>
+                <h2 class="section-title">Comprehensive Property Services</h2>
+                <p class="section-intro">
+                    From AI-powered market intelligence to white-glove concierge support — every service designed for clarity, compliance, and capital efficiency.
+                </p>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-number">01</div>
+                    <h3>Intelligence & Sourcing</h3>
+                    <p>Data-driven insights to support strategic decisions.</p>
+                    <ul>
+                        <li>AI-powered market intelligence</li>
+                        <li>Off-market deal sourcing</li>
+                        <li>Investment thesis development</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-number">02</div>
+                    <h3>Licensed Brokerage</h3>
+                    <p>Full-service transactions across Japan.</p>
+                    <ul>
+                        <li>Buy, sell, lease, and rent</li>
+                        <li>Transparent statutory rates</li>
+                        <li>Compliant nationwide coverage</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-number">03</div>
+                    <h3>Bespoke Solutions</h3>
+                    <p>Complex situations handled with expertise.</p>
+                    <ul>
+                        <li>Visa & relocation planning</li>
+                        <li>Tax optimization structures</li>
+                        <li>Inheritance & estate strategy</li>
+                        <li>Lifestyle concierge services</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="cta-container">
+                <a href="#contact" class="cta-secondary">Explore Our Services</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="strengths" class="strengths-section">
+        <div class="section-centered">
+            <div class="section-eyebrow">Our Edge</div>
+            <h2 class="section-title">Built for Sophisticated Clients</h2>
+            <p class="section-intro">
+                A deliberately limited client base ensures every mandate receives the attention, discretion, and strategic depth it deserves.
+            </p>
+
+            <div class="strengths-grid">
+                <div class="strength-card">
+                    <h3>Global Fluency</h3>
+                    <p>Multilingual professionals, bilingual documentation, and structures designed for international clients navigating Japanese real estate.</p>
+                </div>
+
+                <div class="strength-card">
+                    <h3>Strategic Depth</h3>
+                    <p>Every transaction integrates legal, tax, financial, and regulatory considerations — ensuring compliance without compromising capital efficiency.</p>
+                </div>
+
+                <div class="strength-card">
+                    <h3>Exclusive Focus</h3>
+                    <p>Selective engagement model allows for rigor, discretion, and bespoke execution across every phase of your property journey.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="partner" class="partner-section">
+        <div class="section-centered">
+            <div class="section-eyebrow">Partnerships</div>
+            <h2 class="section-title">Unlock Mutual Value</h2>
+            <p class="section-intro">
+                Strategic partnership programs for corporates, advisors, and industry peers seeking collaborative real estate opportunities.
+            </p>
+
+            <div class="partner-grid">
+                <div class="partner-card">
+                    <h4>Corporate Partners</h4>
+                    <p>Turnkey relocation services, rental sourcing near office locations, and exclusive employee housing benefits.</p>
+                </div>
+
+                <div class="partner-card">
+                    <h4>Wealth Advisors</h4>
+                    <p>Enhance client offerings with real estate solutions backed by legal, tax, and financial structuring expertise.</p>
+                </div>
+
+                <div class="partner-card">
+                    <h4>Industry Collaborators</h4>
+                    <p>Revenue-sharing programs for brokerages, developers, architects, and well-connected professionals seeking co-branded opportunities.</p>
+                </div>
+            </div>
+
+            <div class="cta-container">
+                <a href="#contact" class="cta-secondary">Discuss Partnership</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <div class="section-centered">
+            <div class="section-eyebrow">Get in Touch</div>
+            <h2 class="section-title">Let's Talk Strategy</h2>
+            <p class="section-intro">
+                For confidential discussions, partnership inquiries, or career opportunities — we engage selectively and respond thoughtfully.
+            </p>
+            
+            <div class="form-container">
+                <form action="https://formspree.io/f/xnngdodw" method="POST">
+                    <div class="form-group">
+                        <label for="purpose">I'm interested in *</label>
+                        <select id="purpose" name="purpose" required onchange="updateFormFields()">
+                            <option value="">Select one...</option>
+                            <option value="Services">Property Services</option>
+                            <option value="Partner With Us">Partnership Opportunities</option>
+                            <option value="Careers">Career Opportunities</option>
+                        </select>
+                    </div>
+
+                    <!-- Services Fields -->
+                    <div id="services-fields" class="conditional-fields">
+                        <div class="form-group">
+                            <label for="service-type">Service Type *</label>
+                            <select id="service-type" name="service-type">
+                                <option value="">Select...</option>
+                                <option value="Buy">Buy</option>
+                                <option value="Sell">Sell</option>
+                                <option value="Invest">Invest</option>
+                                <option value="Rent">Rent</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="property-type">Property Type *</label>
+                            <select id="property-type" name="property-type">
+                                <option value="">Select...</option>
+                                <option value="Residential">Residential</option>
+                                <option value="Commercial">Commercial</option>
+                                <option value="Land">Land</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="price-range">Budget Range *</label>
+                            <select id="price-range" name="price-range">
+                                <option value="">Select...</option>
+                                <option value="<¥100M">&lt;¥100M</option>
+                                <option value="¥100M–¥500M">¥100M–¥500M</option>
+                                <option value="¥500M–¥1B">¥500M–¥1B</option>
+                                <option value=">¥1B">&gt;¥1B</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="location">Location Preference</label>
+                            <input type="text" id="location" name="location" placeholder="e.g., Shibuya, Minato-ku">
+                        </div>
+                        <div class="form-group">
+                            <label for="services-message">Tell us about your needs *</label>
+                            <textarea id="services-message" name="message" placeholder="Share your goals, timeline, or any specific requirements..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Partner Fields -->
+                    <div id="partner-fields" class="conditional-fields">
+                        <div class="form-group">
+                            <label for="company-name">Company Name *</label>
+                            <input type="text" id="company-name" name="company-name">
+                        </div>
+                        <div class="form-group">
+                            <label for="industry">Industry *</label>
+                            <select id="industry" name="industry">
+                                <option value="">Select...</option>
+                                <option value="Corporate">Corporate</option>
+                                <option value="Tax & Wealth Advisory">Tax & Wealth Advisory</option>
+                                <option value="Brokerage">Brokerage</option>
+                                <option value="Developer">Developer</option>
+                                <option value="Architect">Architect</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="value-add">How can we create value together? *</label>
+                            <textarea id="value-add" name="value-add" placeholder="Describe the partnership opportunity..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="website">Website or LinkedIn</label>
+                            <input type="url" id="website" name="website" placeholder="https://">
+                        </div>
+                        <div class="form-group">
+                            <label for="partner-message">Additional Details *</label>
+                            <textarea id="partner-message" name="message" placeholder="Any other relevant information..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Careers Fields -->
+                    <div id="careers-fields" class="conditional-fields">
+                        <div class="form-group">
+                            <label for="name">Full Name *</label>
+                            <input type="text" id="name" name="name">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email">
+                        </div>
+                        <div class="form-group">
+                            <label for="role">Role of Interest</label>
+                            <input type="text" id="role" name="role" placeholder="e.g., Real Estate Advisor, Analyst">
+                        </div>
+                        <div class="form-group">
+                            <label for="cv">CV / Resume</label>
+                            <input type="file" id="cv" name="cv" accept=".pdf,.doc,.docx">
+                        </div>
+                        <div class="form-group">
+                            <label for="careers-message">Why LVF? *</label>
+                            <textarea id="careers-message" name="message" placeholder="Tell us about your background and interest in LVF..."></textarea>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Send Inquiry</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <div class="logo-placeholder">
+                    <img src="quicklogo.png" alt="LVF Logo">
+                </div>
+            </div>
+            <div class="footer-info">
+                <div>206 Motoyoyogi-cho, Shibuya-ku, Tokyo 151-0062</div>
+                <div>Governor of Tokyo License (1) No. 112697</div>
+                <div><a href="mailto:team@lvfpartners.com">team@lvfpartners.com</a></div>
+            </div>
+            <div class="copyright">
+                © 2025 LVF Partners. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Form conditional fields
+        function updateFormFields() {
+            const purpose = document.getElementById('purpose').value;
+            const servicesFields = document.getElementById('services-fields');
+            const partnerFields = document.getElementById('partner-fields');
+            const careersFields = document.getElementById('careers-fields');
+
+            servicesFields.classList.remove('active');
+            partnerFields.classList.remove('active');
+            careersFields.classList.remove('active');
+
+            servicesFields.querySelectorAll('input, select, textarea').forEach(el => {
+                el.removeAttribute('required');
+            });
+            partnerFields.querySelectorAll('input, select, textarea').forEach(el => {
+                el.removeAttribute('required');
+            });
+            careersFields.querySelectorAll('input, select, textarea').forEach(el => {
+                el.removeAttribute('required');
+            });
+
+            if (purpose === 'Services') {
+                servicesFields.classList.add('active');
+                document.getElementById('service-type').setAttribute('required', 'required');
+                document.getElementById('property-type').setAttribute('required', 'required');
+                document.getElementById('price-range').setAttribute('required', 'required');
+                document.getElementById('services-message').setAttribute('required', 'required');
+            } else if (purpose === 'Partner With Us') {
+                partnerFields.classList.add('active');
+                document.getElementById('company-name').setAttribute('required', 'required');
+                document.getElementById('industry').setAttribute('required', 'required');
+                document.getElementById('value-add').setAttribute('required', 'required');
+                document.getElementById('partner-message').setAttribute('required', 'required');
+            } else if (purpose === 'Careers') {
+                careersFields.classList.add('active');
+                document.getElementById('name').setAttribute('required', 'required');
+                document.getElementById('email').setAttribute('required', 'required');
+                document.getElementById('careers-message').setAttribute('required', 'required');
+            }
+        }
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const navHeight = document.querySelector('.nav').offsetHeight;
+                    const targetPosition = target.offsetTop - navHeight;
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
